@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juknis Festival PAI 2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Righteous&amp;family=Noto+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+
+/* Islamic geometric pattern */
+.islamic-bg {
+  background:
+    linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 25%, #000000 50%, #0d0d0d 75%, #1a1a1a 100%);
+  position: relative;
+}
+.islamic-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,223,0,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255,223,0,0.12) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,223,0,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Geometric repeating pattern overlay */
+.geo-pattern {
+  position: fixed;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(212,175,55,1) 49px, rgba(212,175,55,1) 50px),
+    repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(212,175,55,1) 49px, rgba(212,175,55,1) 50px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 3D Title */
+.title-3d {
+  font-family: 'Righteous', cursive;
+  color: #f5d442;
+  text-shadow:
+    0 1px 0 #d4a017,
+    0 2px 0 #c4940f,
+    0 3px 0 #b8880a,
+    0 4px 0 #a87c05,
+    0 5px 0 #986f00,
+    0 6px 0 #886200,
+    0 7px 0 #785500,
+    0 8px 15px rgba(0,0,0,0.4),
+    0 8px 30px rgba(0,0,0,0.2);
+  letter-spacing: 2px;
+  transform: perspective(500px) rotateX(5deg);
+  display: inline-block;
+}
+
+.title-sub-3d {
+  font-family: 'Righteous', cursive;
+  color: #fce588;
+  text-shadow:
+    0 1px 0 #d4a017,
+    0 2px 0 #c4940f,
+    0 3px 0 #b8880a,
+    0 4px 8px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+}
+
+/* Gold ornamental border */
+.gold-border {
+  border: 3px solid #d4af37;
+  box-shadow:
+    inset 0 0 30px rgba(212,175,55,0.1),
+    0 0 20px rgba(212,175,55,0.15);
+}
+
+/* Card styles */
+.lomba-card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.97), rgba(248,245,235,0.97));
+  border-left: 5px solid #d4af37;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 0 0 1px rgba(212,175,55,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.lomba-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.22), 0 0 0 1px rgba(212,175,55,0.4);
+}
+
+.section-header {
+  background: linear-gradient(135deg, #0d5e3a, #1a8a5a);
+  color: #f5d442;
+  font-family: 'Righteous', cursive;
+  border-radius: 8px 8px 0 0;
+  padding: 14px 20px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Tab navigation */
+.tab-btn {
+  background: rgba(255,255,255,0.1);
+  color: #fce588;
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: 'Noto Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tab-btn:hover { background: rgba(212,175,55,0.2); }
+.tab-btn.active {
+  background: linear-gradient(135deg, #d4af37, #f5d442);
+  color: #0a4a2e;
+  border-color: #d4af37;
+  box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+}
+
+/* Ornamental divider */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+.ornament::before, .ornament::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+/* Star ornament */
+.star-ornament {
+  color: #d4af37;
+  font-size: 18px;
+}
+
+/* Floating particles */
+@keyframes float-up {
+  0% { transform: translateY(100%) scale(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-120%) scale(1); opacity: 0; }
+}
+.particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: #d4af37;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scroll animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeInUp 0.6s ease forwards; }
+
+/* Criteria badge */
+.criteria-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #f0fdf4, #e8f5e9);
+  border: 1px solid #a5d6a7;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.info-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #fffde7, #fff9c4);
+  border: 1px solid #f9d835;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #7b6b00;
+  font-weight: 600;
+}
+
+/* Print styles */
+@media print {
+  .tab-nav, .geo-pattern, .particle { display: none !important; }
+  .lomba-section { display: block !important; }
+  .islamic-bg { background: white !important; }
+}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="islamic-bg h-full overflow-auto">
+   <div class="geo-pattern"></div><!-- Floating particles -->
+   <div id="particles" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+     <a href="index.html" class="mob-link text-emerald-100 hover:text-white hover:bg-white/10 px-4 py-3 rounded-lg text-sm font-medium transition-all">Beranda</a> <a href="https://docs.google.com/forms/d/e/1FAIpQLScBZm2RDUmPUa3vsz1JYai0JXCMuE4f07G5SRR8Bjk5IO2EUA/viewform" class="mob-link text-emerald-100 hover:text-white hover:bg-white/10 px-4 py-3 rounded-lg text-sm font-medium transition-all">Pendaftaran</a>
+   <div class="relative z-10 w-full max-w-4xl mx-auto px-4 py-8"><!-- Header -->
+    <header class="text-center mb-8"><!-- Bismillah -->
+     <p class="text-lg mb-4" style="font-family:'Amiri',serif;color:#fce588;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p><!-- Ornamental top -->
+     <div class="flex justify-center mb-4">
+      <svg width="120" height="20" viewbox="0 0 120 20"><path d="M0 10 Q30 -5 60 10 Q90 25 120 10" stroke="#d4af37" fill="none" stroke-width="2" /> <circle cx="60" cy="10" r="4" fill="#d4af37" /> <circle cx="20" cy="10" r="2" fill="#d4af37" /> <circle cx="100" cy="10" r="2" fill="#d4af37" />
+      </svg>
+     </div><!-- 3D Title -->
+     <div class="mb-2"><span class="text-sm font-bold tracking-widest" style="color:#d4af37;font-family:'Noto Sans',sans-serif;">KELOMPOK KERJA GURU PAI</span>
+     </div>
+     <h1 id="mainTitle" class="title-3d text-3xl sm:text-4xl md:text-5xl mb-3 leading-tight">JUKNIS LOMBA<br>
+       FESTIVAL PAI 2026</h1>
+     <div class="ornament">
+      <span class="star-ornament">✦</span>
+     </div>
+     <h2 id="organizerText" class="title-sub-3d text-lg sm:text-xl mb-2">KECAMATAN SUKODONO</h2>
+     <p class="text-sm" style="color:rgba(252,229,136,0.7);font-family:'Noto Sans',sans-serif;">Tata Tertib &amp; Kriteria Perlombaan</p><!-- Bottom ornament -->
+     <div class="flex justify-center mt-4">
+      <svg width="200" height="12" viewbox="0 0 200 12"><line x1="0" y1="6" x2="80" y2="6" stroke="#d4af37" stroke-width="1" /> <polygon points="95,0 105,6 95,12" fill="#d4af37" /> <polygon points="105,0 95,6 105,12" fill="#d4af37" /> <line x1="120" y1="6" x2="200" y2="6" stroke="#d4af37" stroke-width="1" />
+      </svg>
+     </div>
+    </header><!-- Tab Navigation -->
+    <nav class="tab-nav flex flex-wrap justify-center gap-2 mb-8 px-2"><button class="tab-btn active" onclick="showSection('all')">📋 Semua</button> <button class="tab-btn" onclick="showSection('tartil')">📖 Tartil</button> <button class="tab-btn" onclick="showSection('pildacil')">🎤 Pildacil</button> <button class="tab-btn" onclick="showSection('mtq')">🎵 MTQ</button> <button class="tab-btn" onclick="showSection('adzan')">🕌 Adzan</button> <button class="tab-btn" onclick="showSection('kaligrafi')">🖌️ Kaligrafi</button> <button class="tab-btn" onclick="showSection('hafalan')">💾 Hafalan</button> <button class="tab-btn" onclick="showSection('banjari')">🥁 Banjari</button> <button class="tab-btn" onclick="showSection('cerdascermat')">🧠 Cerdas Cermat</button>
+    </nav><!-- LOMBA A: TARTILUL QUR'AN -->
+    <section id="sec-tartil" class="lomba-section lomba-card mb-6 animate-in">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">📖</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">A. LOMBA TARTILUL AL-QUR'AN</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Membaca Al-Qur'an dengan Tartil</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👤 2 Peserta (Pa &amp; Pi)</span> <span class="info-pill">📚 Kelas I - V SD</span> <span class="info-pill">📖 Juz 1 – 3</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Daftar ulang pada waktu dan tempat yang disediakan panitia.</li>
+       <li>Peserta adalah siswa kelas I sampai kelas V Sekolah Dasar.</li>
+       <li>Berbusana muslim/muslimah.</li>
+       <li>Setiap sekolah hanya berhak mengikutsertakan <strong>2 (dua) peserta</strong> (Pa dan Pi).</li>
+       <li>Bila peserta dipanggil 3 kali tidak ada, akan dirotasi ke urutan paling belakang, dengan toleransi maksimal <strong>15 menit</strong> setelah nomor urut terakhir tampil.</li>
+       <li>Surat yang dibaca: <strong>Al-Baqarah dan Ali Imran (Juz 1 – 3)</strong>.</li>
+       <li>Ayat yang dibaca ditentukan oleh panitia/juri.</li>
+       <li>Al-Qur'an disediakan panitia (Al-Qur'an standar).</li>
+      </ol>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📊 Kriteria Penilaian:</p>
+       <div class="flex flex-wrap gap-2"><span class="criteria-badge">🤲 Adab</span> <span class="criteria-badge">🔤 Makhorijul Huruf</span> <span class="criteria-badge">📏 Tajwid</span> <span class="criteria-badge">🎶 Fashohah/Tartil</span> <span class="criteria-badge">🎵 Lagu</span>
+       </div>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- LOMBA B: PILDACIL -->
+    <section id="sec-pildacil" class="lomba-section lomba-card mb-6 animate-in" style="animation-delay:0.1s;">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">🎤</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">B. LOMBA PILDACIL</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Pidato Da'i Cilik</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👤 2 Peserta (Pa &amp; Pi)</span> <span class="info-pill">📚 Kelas I - V SD</span> <span class="info-pill">⏱️ Maks. 7 Menit</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Daftar ulang pada waktu dan tempat yang disediakan panitia.</li>
+       <li>Peserta adalah siswa SD kelas I sampai V Sekolah Dasar.</li>
+       <li>Berbusana muslim/muslimah.</li>
+       <li>Setiap sekolah hanya berhak mengikutsertakan <strong>2 (dua) peserta</strong> (Pa dan Pi).</li>
+       <li>Bila peserta dipanggil 3 kali tidak ada, akan dirotasi ke urutan paling belakang, dengan toleransi maksimal <strong>15 menit</strong> setelah nomor urut terakhir tampil.</li>
+       <li class="font-semibold">Materi Pildacil:</li>
+      </ol>
+      <div class="ml-8 space-y-1">
+       <div class="flex items-center gap-2">
+        <span style="color:#d4af37;">❶</span> Birrul Walidain
+       </div>
+       <div class="flex items-center gap-2">
+        <span style="color:#d4af37;">❷</span> Keutamaan Menuntut Ilmu
+       </div>
+       <div class="flex items-center gap-2">
+        <span style="color:#d4af37;">❸</span> Cinta Tanah Air
+       </div>
+      </div>
+      <ul class="list-disc pl-5 space-y-2 mt-3 leading-relaxed">
+       <li>Diperbolehkan memakai alat peraga.</li>
+       <li><strong>Tidak boleh membawa teks.</strong></li>
+       <li>Waktu yang disediakan maksimal <strong>7 menit</strong>.</li>
+      </ul>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📊 Kriteria Penilaian:</p>
+       <div class="flex flex-wrap gap-2"><span class="criteria-badge">📝 Penguasaan Materi</span> <span class="criteria-badge">🗣️ Penguasaan Bahasa</span> <span class="criteria-badge">⏱️ Ketepatan Waktu</span> <span class="criteria-badge">📜 Kefasihan Dalil</span>
+       </div>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- LOMBA C: MTQ -->
+    <section id="sec-mtq" class="lomba-section lomba-card mb-6 animate-in" style="animation-delay:0.2s;">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">🎵</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">C. LOMBA MUSABAQOH TILAWATIL QUR'AN (MTQ)</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Tilawah Al-Qur'an dengan Lagu</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👤 2 Peserta (Pa &amp; Pi)</span> <span class="info-pill">📚 Kelas I - V SD</span> <span class="info-pill">⏱️ 5 Menit (Maks. 7)</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Daftar ulang pada waktu dan tempat yang disediakan panitia.</li>
+       <li>Peserta adalah siswa SD kelas I sampai V Sekolah Dasar.</li>
+       <li>Berbusana Muslim.</li>
+       <li>Setiap sekolah hanya berhak mengikutsertakan <strong>2 (dua) peserta</strong> (Pa dan Pi).</li>
+       <li>Bila peserta dipanggil 3 kali tidak ada, akan dirotasi ke urutan paling belakang, dengan toleransi maksimal <strong>15 menit</strong> setelah nomor urut terakhir tampil.</li>
+       <li>Waktu yang disediakan <strong>5 menit</strong>. Bila 7 menit belum berhenti, panitia berhak menghentikan.</li>
+      </ol>
+      <div class="mt-3 p-4 rounded-lg" style="background:linear-gradient(135deg,#fffde7,#fff9c4);border:1px solid #f9d835;">
+       <p class="font-bold text-sm mb-2" style="color:#7b6b00;">📖 Pilihan Ayat:</p>
+       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">a.</span> QS. al-Baqarah: 21
+        </div>
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">b.</span> QS. al-Baqarah: 189
+        </div>
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">c.</span> QS. Ali Imran: 31
+        </div>
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">d.</span> QS. Ali Imran: 144
+        </div>
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">e.</span> QS. Ali Imran: 189
+        </div>
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">f.</span> QS. Al-Isra': 1
+        </div>
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">g.</span> QS. al-Isra': 23
+        </div>
+        <div class="flex items-center gap-2 p-2 bg-white rounded" style="border-left:3px solid #d4af37;"><span style="color:#d4af37;font-weight:bold;">h.</span> QS. Luqman: 12
+        </div>
+       </div>
+      </div>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📊 Kriteria Penilaian:</p>
+       <div class="flex flex-wrap gap-2"><span class="criteria-badge">🔤 Makhorijul Huruf</span> <span class="criteria-badge">📏 Tajwid</span> <span class="criteria-badge">🎶 Taghonni (Lagu)</span> <span class="criteria-badge">🤲 Adab</span>
+       </div>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- LOMBA D: ADZAN -->
+    <section id="sec-adzan" class="lomba-section lomba-card mb-6 animate-in" style="animation-delay:0.3s;">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">🕌</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">D. LOMBA ADZAN</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Seruan Panggilan Sholat</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👤 1 Peserta (Pa)</span> <span class="info-pill">📚 Kelas I - V SD</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Daftar ulang pada waktu dan tempat yang disediakan panitia.</li>
+       <li>Peserta adalah siswa SD kelas I sampai V Sekolah Dasar.</li>
+       <li>Berbusana Muslim.</li>
+       <li>Setiap sekolah hanya berhak mengikutsertakan <strong>1 (satu) peserta</strong> (Pa).</li>
+       <li>Bila peserta dipanggil 3 kali tidak ada, akan dirotasi ke urutan paling belakang, dengan toleransi maksimal <strong>15 menit</strong> setelah nomor urut terakhir tampil.</li>
+      </ol>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📊 Kriteria Penilaian:</p>
+       <div class="flex flex-wrap gap-2"><span class="criteria-badge">🔤 Makhorijul Huruf &amp; Tajwid</span> <span class="criteria-badge">🎶 Keindahan Suara &amp; Lagu</span> <span class="criteria-badge">🤲 Adab</span>
+       </div>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- LOMBA E: KALIGRAFI -->
+    <section id="sec-kaligrafi" class="lomba-section lomba-card mb-6 animate-in" style="animation-delay:0.4s;">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">🖌️</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">E. LOMBA KALIGRAFI</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Seni Menulis Indah Huruf Arab</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👤 2 Peserta (Pa &amp; Pi)</span> <span class="info-pill">📚 Kelas I - V SD</span> <span class="info-pill">⏱️ 2 Jam</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Daftar ulang pada waktu dan tempat yang disediakan panitia.</li>
+       <li>Peserta adalah siswa SD kelas I sampai V Sekolah Dasar.</li>
+       <li>Berbusana muslim/muslimah.</li>
+       <li>Setiap sekolah hanya berhak mengikutsertakan <strong>2 (dua) peserta</strong> (Pa dan Pi).</li>
+       <li>Setiap peserta membawa <strong>meja lipat, alat tulis, dan pewarna</strong> (pensil warna atau crayon) sendiri. <span style="color:#c62828;font-weight:bold;">Tidak boleh carandas dan silky.</span></li>
+       <li>Kertas gambar (A3) disediakan panitia.</li>
+       <li>Disediakan waktu <strong>2 jam</strong>.</li>
+      </ol>
+      <div class="mt-3 p-4 rounded-lg" style="background:linear-gradient(135deg,#fffde7,#fff9c4);border:1px solid #f9d835;">
+       <p class="font-bold text-sm mb-2" style="color:#7b6b00;">✍️ Materi Kaligrafi (ditentukan undian):</p>
+       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="text-center p-3 bg-white rounded-lg" style="border:1px solid #d4af37;">
+         <p class="text-xl mb-1" style="font-family:'Amiri',serif;color:#0d5e3a;">الحمد لله</p>
+         <p class="text-xs font-bold" style="color:#7b6b00;">Hamdalah</p>
+        </div>
+        <div class="text-center p-3 bg-white rounded-lg" style="border:1px solid #d4af37;">
+         <p class="text-xl mb-1" style="font-family:'Amiri',serif;color:#0d5e3a;">الله أكبر</p>
+         <p class="text-xs font-bold" style="color:#7b6b00;">Takbir</p>
+        </div>
+        <div class="text-center p-3 bg-white rounded-lg" style="border:1px solid #d4af37;">
+         <p class="text-xl mb-1" style="font-family:'Amiri',serif;color:#0d5e3a;">سبحان الله</p>
+         <p class="text-xs font-bold" style="color:#7b6b00;">Tasbih</p>
+        </div>
+       </div>
+      </div>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📊 Kriteria Penilaian:</p>
+       <div class="flex flex-wrap gap-2"><span class="criteria-badge">✍️ Tingkat Kesulitan Khot</span> <span class="criteria-badge">🎨 Keindahan Tulisan</span> <span class="criteria-badge">✨ Kerapihan &amp; Kebersihan</span>
+       </div>
+       <p class="text-xs mt-2" style="color:#c62828;font-weight:bold;">⚠️ Tidak boleh membawa contoh dari rumah.</p>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- LOMBA F: HAFALAN -->
+    <section id="sec-hafalan" class="lomba-section lomba-card mb-6 animate-in" style="animation-delay:0.5s;">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">💾</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">F. LOMBA TAHFIDHIL QUR'AN (HAFALAN)</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Menghafal Surat-surat Pilihan</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👤 2 Peserta (Pa &amp; Pi)</span> <span class="info-pill">📚 Kelas I - V SD</span> <span class="info-pill">🎯 Sistem Undian</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Daftar ulang pada waktu dan tempat yang disediakan panitia.</li>
+       <li>Peserta adalah siswa SD kelas I sampai V Sekolah Dasar.</li>
+       <li>Berbusana muslim/muslimah.</li>
+       <li>Setiap sekolah hanya berhak mengikutsertakan <strong>2 (dua) peserta</strong> (Pa dan Pi).</li>
+       <li>Bila peserta dipanggil 3 kali tidak ada, akan dirotasi ke urutan paling belakang, dengan toleransi maksimal <strong>15 menit</strong> setelah nomor urut terakhir tampil.</li>
+       <li class="font-semibold">Sistem Perlombaan:</li>
+      </ol>
+      <div class="ml-8 space-y-2 mb-3">
+       <div class="p-3 bg-white rounded" style="border-left:3px solid #d4af37;">
+        <p class="font-bold text-sm mb-1" style="color:#0d5e3a;">📖 Surat Hafalan (Sistem Undian):</p>
+        <p class="text-sm">Al-Lail, Asy-Syams, dan Al-Balad</p>
+       </div>
+       <div class="p-3 bg-white rounded" style="border-left:3px solid #d4af37;">
+        <p class="font-bold text-sm mb-1" style="color:#0d5e3a;">❓ Pertanyaan Tambahan:</p>
+        <p class="text-sm">Sambung ayat, tebak surat, dan soal dari materi Surat Al-Adiyat sampai Al-Ghasiyah</p>
+       </div>
+      </div>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📊 Kriteria Penilaian:</p>
+       <div class="flex flex-wrap gap-2"><span class="criteria-badge">🤲 Adab</span> <span class="criteria-badge">⚡ Kelancaran/Ketangkasan</span> <span class="criteria-badge">📏 Tajwid</span> <span class="criteria-badge">🔤 Makhorijul Huruf</span>
+       </div>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- LOMBA G: BANJARI -->
+    <section id="sec-banjari" class="lomba-section lomba-card mb-6 animate-in" style="animation-delay:0.6s;">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">🥁</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">G. LOMBA BANJARI</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Nyanyian dan Musik Shalawat</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👥 1 Regu (Maks. 10 Anak)</span> <span class="info-pill">📚 Kelas I - V SD</span> <span class="info-pill">⏱️ Maks. 10 Menit</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Peserta adalah siswa kelas I sampai kelas V.</li>
+       <li>Setiap sekolah mengeluarkan <strong>satu regu</strong> maksimal terdiri dari <strong>10 anak</strong> (Pa/Pi/Campuran).</li>
+       <li>Peserta berbusana muslim/muslimah.</li>
+       <li>Lagu: <strong>2 lagu shalawat berbahasa Arab</strong>.</li>
+       <li>Durasi lagu maksimal <strong>10 menit</strong>.</li>
+       <li>Menggunakan <strong>alat musik banjari murni</strong> yang terdiri dari <strong>4 terbang dan satu bass</strong>.</li>
+      </ol>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📊 Kriteria Penilaian:</p>
+       <div class="flex flex-wrap gap-2"><span class="criteria-badge">🎵 Keindahan Lagu</span> <span class="criteria-badge">🎶 Keselarasan Musik</span> <span class="criteria-badge">👥 Kekompakan</span> <span class="criteria-badge">🎼 Harmoni</span>
+       </div>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- LOMBA H: CERDAS CERMAT -->
+    <section id="sec-cerdascermat" class="lomba-section lomba-card mb-6 animate-in" style="animation-delay:0.7s;">
+     <div class="section-header flex items-center gap-3"><span class="text-2xl">🧠</span>
+      <div>
+       <h3 class="text-lg font-bold m-0">H. LOMBA CERDAS CERMAT PAI</h3>
+       <p class="text-xs opacity-80 m-0" style="color:#c8e6c9;">Kompetisi Pengetahuan Agama Islam</p>
+      </div>
+     </div>
+     <div class="p-5 space-y-3" style="font-family:'Noto Sans',sans-serif;font-size:14px;color:#333;">
+      <div class="flex flex-wrap gap-2 mb-3"><span class="info-pill">👥 3 Peserta Tim</span> <span class="info-pill">📚 Kelas I - VI</span> <span class="info-pill">🏆 3 Babak</span>
+      </div>
+      <ol class="list-decimal pl-5 space-y-2 leading-relaxed">
+       <li>Peserta adalah siswa atau siswi <strong>kelas I sampai V terbaik di sekolahnya</strong>.</li>
+       <li>Peserta terdiri dari <strong>3 siswa</strong> (Pa/Pi atau Campuran).</li>
+       <li>Materi (soal) yang dilombakan adalah <strong>materi PAI kelas I - VI (Kurikulum Merdeka)</strong> dan pengetahuan umum keagamaan.</li>
+      </ol>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#fffde7,#fff9c4);border:1px solid #f9d835;">
+       <p class="font-bold text-sm mb-3" style="color:#7b6b00;">🏆 Sistem Perlombaan:</p>
+       <div class="space-y-2 text-sm">
+        <div class="p-2 bg-white rounded" style="border-left:3px solid #d4af37;">
+         <span class="font-bold" style="color:#0d5e3a;">📋 Babak Penyisihan:</span>
+         <p class="m-0 text-xs mt-1">Soal dikerjakan secara online, dipilih <strong>12 peserta terbaik</strong> (jika nilai sama, ambil waktu tercepat). Peserta membawa HP sendiri.</p>
+        </div>
+        <div class="p-2 bg-white rounded" style="border-left:3px solid #d4af37;">
+         <span class="font-bold" style="color:#0d5e3a;">🔄 Babak Semifinal:</span>
+         <p class="m-0 text-xs mt-1">12 peserta terbaik memperebutkan juara I pada masing-masing sesi.</p>
+        </div>
+        <div class="p-2 bg-white rounded" style="border-left:3px solid #d4af37;">
+         <span class="font-bold" style="color:#0d5e3a;">🥇 Babak Final:</span>
+         <p class="m-0 text-xs mt-1">Juara I masing-masing sesi memperebutkan juara I, II, dan III.</p>
+        </div>
+       </div>
+      </div>
+      <div class="mt-4 p-4 rounded-lg" style="background:linear-gradient(135deg,#f0fdf4,#e8f5e9);border:1px solid #c8e6c9;">
+       <p class="font-bold text-sm mb-2" style="color:#1b5e20;">📌 Ketentuan Tambahan:</p>
+       <ul class="space-y-2 text-sm list-disc pl-5">
+        <li><strong>Dewan Juri:</strong> Terdiri dari 2 orang, hanya memberikan skor pada jawaban yang benar.</li>
+        <li><strong>Penetapan Juara:</strong> Peserta dengan skor tertinggi ditetapkan sebagai juara melalui SK dewan juri.</li>
+        <li><strong>Tiebreaker:</strong> Jika ditemukan skor sama, juara ditetapkan berdasarkan perolehan nilai terbanyak di tahap rebutan.</li>
+       </ul>
+      </div>
+      <p class="text-xs mt-3 text-center italic" style="color:#888;">⚖️ Keputusan dewan juri tidak dapat diganggu gugat.</p>
+     </div>
+    </section><!-- Footer -->
+    <footer class="text-center mt-8 pb-8">
+     <div class="flex justify-center mb-3">
+      <svg width="200" height="12" viewbox="0 0 200 12"><line x1="0" y1="6" x2="80" y2="6" stroke="#d4af37" stroke-width="1" /> <polygon points="95,0 105,6 95,12" fill="#d4af37" /> <polygon points="105,0 95,6 105,12" fill="#d4af37" /> <line x1="120" y1="6" x2="200" y2="6" stroke="#d4af37" stroke-width="1" />
+      </svg>
+     </div>
+     <p class="text-sm" style="color:#fce588;font-family:'Amiri',serif;">وَبِاللَّهِ التَّوْفِيقُ وَالْهِدَايَة</p>
+     <p class="text-xs mt-2" style="color:rgba(252,229,136,0.5);font-family:'Noto Sans',sans-serif;">KKG PAI Kecamatan Sukodono © 2026</p>
+    </footer>
+   </div>
+  </div>
+  <script>
+// Default config
+const defaultConfig = {
+  main_title: 'JUKNIS LOMBA\nFESTIVAL PAI 2026',
+  organizer: 'KECAMATAN SUKODONO',
+  background_color: '#000000',
+  surface_color: '#ffffff',
+  text_color: '#333333',
+  primary_action_color: '#ffd700',
+  secondary_action_color: '#1b5e20',
+  font_family: 'Noto Sans',
+  font_size: 14
+};
+
+// Tab functionality
+function showSection(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+
+  const sections = document.querySelectorAll('.lomba-section');
+  if (id === 'all') {
+    sections.forEach(s => s.style.display = '');
+  } else {
+    sections.forEach(s => {
+      s.style.display = s.id === 'sec-' + id ? '' : 'none';
+    });
+  }
+}
+
+// Floating particles
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 15; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    p.style.animation = `float-up ${8 + Math.random() * 12}s linear ${Math.random() * 10}s infinite`;
+    p.style.width = (2 + Math.random() * 4) + 'px';
+    p.style.height = p.style.width;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// Element SDK
+function applyConfig(config) {
+  const title = document.getElementById('mainTitle');
+  const org = document.getElementById('organizerText');
+  if (title) title.innerHTML = (config.main_title || defaultConfig.main_title).replace(/\n/g, '<br>');
+  if (org) org.textContent = config.organizer || defaultConfig.organizer;
+
+  const baseSize = config.font_size || defaultConfig.font_size;
+  const font = config.font_family || defaultConfig.font_family;
+  document.querySelectorAll('.lomba-card .p-5').forEach(el => {
+    el.style.fontSize = baseSize + 'px';
+    el.style.fontFamily = `${font}, 'Noto Sans', sans-serif`;
+  });
+
+  // Apply colors
+  const bg = config.background_color || defaultConfig.background_color;
+  document.querySelector('.islamic-bg').style.background = `linear-gradient(135deg, ${bg} 0%, ${adjustColor(bg, 20)} 50%, ${bg} 100%)`;
+
+  const surface = config.surface_color || defaultConfig.surface_color;
+  document.querySelectorAll('.lomba-card').forEach(el => {
+    el.style.background = `linear-gradient(145deg, ${surface}f8, ${surface}f5)`;
+  });
+
+  const textColor = config.text_color || defaultConfig.text_color;
+  document.querySelectorAll('.lomba-card .p-5').forEach(el => el.style.color = textColor);
+
+  const primary = config.primary_action_color || defaultConfig.primary_action_color;
+  document.querySelectorAll('.section-header').forEach(el => el.style.color = primary);
+  document.querySelectorAll('.lomba-card').forEach(el => el.style.borderLeftColor = primary);
+
+  const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+  document.querySelectorAll('.section-header').forEach(el => {
+    el.style.background = `linear-gradient(135deg, ${secondary}, ${adjustColor(secondary, 30)})`;
+  });
+}
+
+function adjustColor(hex, amount) {
+  let c = hex.replace('#', '');
+  let num = parseInt(c, 16);
+  let r = Math.min(255, (num >> 16) + amount);
+  let g = Math.min(255, ((num >> 8) & 0x00FF) + amount);
+  let b = Math.min(255, (num & 0x0000FF) + amount);
+  return '#' + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+// Init SDK
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => config.font_family || defaultConfig.font_family,
+      set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+    },
+    fontSizeable: {
+      get: () => config.font_size || defaultConfig.font_size,
+      set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+    }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['main_title', config.main_title || defaultConfig.main_title],
+    ['organizer', config.organizer || defaultConfig.organizer]
+  ])
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ea6ca0ff012a036',t:'MTc3NTg3NjkzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

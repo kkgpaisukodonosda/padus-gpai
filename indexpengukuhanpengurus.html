@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengukuhan Pengurus KKG PAI Kecamatan Sukodono Periode 2026–2030</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(255,255,255,.9), transparent 30%),
+                linear-gradient(135deg, #e8f7f1, #d8f0e8, #f7fcfa);
+            color: #18352c;
+            line-height: 1.8;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #075e45, #0a8060, #0d9b73);
+            color: white;
+            padding: 35px 20px 55px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,.18);
+        }
+
+        .header::before,
+        .header::after {
+            content: "✦";
+            position: absolute;
+            font-size: 100px;
+            opacity: .08;
+        }
+
+        .header::before {
+            left: 5%;
+            top: 5px;
+        }
+
+        .header::after {
+            right: 5%;
+            bottom: -15px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: white;
+            color: #075e45;
+            text-decoration: none;
+            padding: 11px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.18);
+            transition: .3s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            background: #f2fff9;
+        }
+
+        .ornament {
+            font-size: 25px;
+            letter-spacing: 10px;
+            color: #ffe08a;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: clamp(28px, 5vw, 48px);
+            line-height: 1.25;
+            margin-bottom: 12px;
+            text-shadow: 2px 3px 5px rgba(0,0,0,.25);
+        }
+
+        .header p {
+            font-size: 17px;
+            opacity: .95;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 92%;
+            max-width: 1050px;
+            margin: -35px auto 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .article {
+            background: rgba(255,255,255,.97);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,70,50,.15);
+            border: 2px solid #bde4d5;
+            position: relative;
+        }
+
+        .article::before {
+            content: "☪";
+            position: absolute;
+            right: 25px;
+            top: 20px;
+            font-size: 45px;
+            color: rgba(10,128,96,.10);
+        }
+
+        .label {
+            display: inline-block;
+            background: linear-gradient(135deg,#075e45,#0da174);
+            color: white;
+            padding: 7px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .article h2 {
+            color: #075e45;
+            font-size: 30px;
+            line-height: 1.35;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .opening {
+            font-size: 18px;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .article p {
+            text-align: justify;
+            margin-bottom: 18px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg,#eefaf5,#dcf5e9);
+            border-left: 6px solid #0a8060;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 28px 0;
+            font-style: italic;
+            color: #14513f;
+        }
+
+        /* FOTO */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 22px;
+            margin: 30px 0;
+        }
+
+        .photo-card {
+            background: #f5fbf8;
+            border: 2px solid #c5e8da;
+            border-radius: 18px;
+            padding: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+            transition: .3s;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,.14);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 13px;
+            display: block;
+        }
+
+        .caption {
+            text-align: center;
+            font-size: 14px;
+            padding: 10px 5px 4px;
+            color: #45675a;
+            font-weight: 600;
+        }
+
+        /* SUB JUDUL */
+        .section-title {
+            color: #075e45;
+            font-size: 25px;
+            margin: 30px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: "☘";
+            color: #0a8060;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .info-item {
+            background: linear-gradient(135deg,#f0faf6,#e1f5ed);
+            padding: 18px;
+            border-radius: 15px;
+            border: 1px solid #c3e5d7;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #075e45;
+            margin-bottom: 4px;
+        }
+
+        /* QUOTE */
+        .quote {
+            text-align: center;
+            margin: 35px 0;
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg,#075e45,#0a8060);
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,70,50,.2);
+        }
+
+        .quote .arabic {
+            font-size: 25px;
+            margin-bottom: 12px;
+            color: #ffe49a;
+        }
+
+        .quote p {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            background: #064b38;
+            color: white;
+            padding: 30px 15px;
+        }
+
+        footer .stars {
+            color: #ffe08a;
+            font-size: 22px;
+            letter-spacing: 7px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            margin: 4px 0;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:700px) {
+            .article {
+                padding: 22px;
+            }
+
+            .photo-grid,
+            .info-box {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card img {
+                height: 250px;
+            }
+
+            .article h2 {
+                font-size: 24px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <!-- GANTI LINK DI BAWAH INI DENGAN LINK BERANDA ANDA -->
+        <a href="index.html" class="back-button">
+            ← Kembali ke Beranda
+        </a>
+
+        <div class="ornament">✦ ۞ ✦ ۞ ✦</div>
+
+        <h1>
+            Pengukuhan Pengurus KKG PAI<br>
+            Kecamatan Sukodono
+        </h1>
+
+        <p>
+            Periode 2026–2030 • Bergerak Bersama, Berkarya, dan Menginspirasi
+        </p>
+
+    </header>
+
+
+    <!-- ISI BERITA -->
+    <main class="container">
+
+        <article class="article">
+
+            <span class="label">BERITA KKG PAI SUKODONO</span>
+
+            <h2>
+                KKG PAI Kecamatan Sukodono Kukuhkan Pengurus Periode 2026–2030
+            </h2>
+
+            <div class="date">
+                📅 Rabu, 16 September 2026
+            </div>
+
+
+            <p class="opening">
+                <strong>Sukodono, 16 September 2026</strong> —
+                Kelompok Kerja Guru Pendidikan Agama Islam (KKG PAI)
+                Kecamatan Sukodono melaksanakan kegiatan pengukuhan
+                pengurus KKG PAI Kecamatan Sukodono periode
+                <strong>2026–2030</strong>. Kegiatan yang berlangsung
+                dengan penuh khidmat tersebut menjadi salah satu momentum
+                penting dalam perjalanan organisasi guru Pendidikan Agama
+                Islam di Kecamatan Sukodono.
+            </p>
+
+            <p>
+                Kegiatan pengukuhan dilaksanakan pada
+                <strong>Rabu, 16 September 2026</strong> bertempat di
+                <strong>SDN Suko</strong>. Suasana kegiatan berlangsung
+                tertib, khidmat, dan penuh semangat kebersamaan.
+                Seluruh anggota Guru Pendidikan Agama Islam (GPAI)
+                Kecamatan Sukodono turut hadir dan menyaksikan secara
+                langsung prosesi pengukuhan pengurus baru yang akan
+                mengemban amanah organisasi untuk periode empat tahun
+                ke depan.
+            </p>
+
+            <!-- INFORMASI KEGIATAN -->
+            <div class="info-box">
+
+                <div class="info-item">
+                    <strong>📅 Hari/Tanggal</strong>
+                    Rabu, 16 September 2026
+                </div>
+
+                <div class="info-item">
+                    <strong>📍 Tempat</strong>
+                    SDN Suko
+                </div>
+
+                <div class="info-item">
+                    <strong>🏫 Kegiatan</strong>
+                    Pengukuhan Pengurus KKG PAI
+                </div>
+
+                <div class="info-item">
+                    <strong>🗓️ Periode</strong>
+                    2026–2030
+                </div>
+
+            </div>
+
+
+            <!-- FOTO -->
+            <div class="photo-grid">
+
+                <div class="photo-card">
+                    <!-- GANTI FOTO 1 -->
+                    <img src="gp2.jpeg"
+                         alt="Prosesi Pengukuhan Pengurus KKG PAI Kecamatan Sukodono">
+
+                    <div class="caption">
+                        Prosesi Pengukuhan Pengurus KKG PAI Kecamatan Sukodono
+                    </div>
+                </div>
+
+                <div class="photo-card">
+                    <!-- GANTI FOTO 2 -->
+                    <img src="gp3.jpeg"
+                         alt="Prosesi Pengukuhan Pengurus KKG PAI Kecamatan Sukodono">
+
+                    <div class="caption">
+                        Prosesi Pengukuhan Pengurus KKG PAI Kecamatan Sukodono
+                    </div>
+                </div>
+
+            </div>
+
+
+            <h3 class="section-title">
+                Pengukuhan Penuh Khidmat
+            </h3>
+
+            <p>
+                Prosesi pengukuhan dilakukan secara langsung oleh
+                <strong>Ketua KKG PAI Kabupaten, Joko Wahyudi, S.Ag., M.Pd.</strong>.
+                Dengan penuh khidmat, pengurus KKG PAI Kecamatan Sukodono
+                periode 2026–2030 menerima amanah untuk menjalankan roda
+                organisasi, membangun komunikasi dan kolaborasi antar-GPAI,
+                serta terus mendorong peningkatan kualitas pembelajaran
+                Pendidikan Agama Islam di lingkungan sekolah.
+            </p>
+
+            <p>
+                Prosesi tersebut disaksikan oleh seluruh anggota GPAI
+                Kecamatan Sukodono. Kehadiran seluruh anggota menjadi
+                gambaran kuatnya semangat kebersamaan dan kekeluargaan
+                dalam organisasi KKG PAI Kecamatan Sukodono. Momentum
+                pengukuhan bukan sekadar seremonial, tetapi menjadi
+                awal dari sebuah tanggung jawab bersama untuk membawa
+                organisasi menjadi semakin aktif, produktif, dan memberikan
+                manfaat bagi guru maupun peserta didik.
+            </p>
+
+
+            <div class="highlight">
+                ✨ Pengukuhan pengurus baru menjadi momentum untuk
+                memperkuat sinergi, meningkatkan kompetensi guru,
+                memperluas kolaborasi, serta menghadirkan berbagai
+                inovasi dalam pembelajaran Pendidikan Agama Islam.
+            </div>
+
+
+            <h3 class="section-title">
+                Dihadiri Tokoh Pendidikan Kecamatan Sukodono
+            </h3>
+
+            <p>
+                Kegiatan tersebut semakin bermakna dengan hadirnya
+                <strong>PPAI Kecamatan Sukodono, Siti Aisyah, M.Pd.</strong>,
+                yang turut memberikan dukungan terhadap keberadaan dan
+                kiprah KKG PAI Kecamatan Sukodono. Kehadiran beliau menjadi
+                bagian penting dalam membangun sinergi antara guru
+                Pendidikan Agama Islam dengan unsur pembinaan Pendidikan
+                Agama Islam di tingkat kecamatan.
+            </p>
+
+            <p>
+                Turut hadir pula
+                <strong>Ketua K3S Kecamatan Sukodono,
+                Tasyu'ah, S.Pd., M.Pd.</strong>. Kehadiran unsur K3S
+                menunjukkan pentingnya kolaborasi antara guru Pendidikan
+                Agama Islam dengan satuan pendidikan dalam mendukung
+                peningkatan mutu pendidikan secara menyeluruh.
+            </p>
+
+            <p>
+                Kebersamaan berbagai unsur pendidikan tersebut menjadi
+                energi positif bagi KKG PAI Kecamatan Sukodono untuk terus
+                bergerak dan memberikan kontribusi nyata. Guru tidak hanya
+                dituntut mampu menyampaikan materi pembelajaran, tetapi
+                juga harus terus mengembangkan kompetensi, kreativitas,
+                kemampuan teknologi, serta inovasi pembelajaran sesuai
+                dengan perkembangan zaman.
+            </p>
+
+
+            <h3 class="section-title">
+                Dilanjutkan Desiminasi Pembuatan Microsite
+            </h3>
+
+            <p>
+                Setelah prosesi pengukuhan selesai, kegiatan dilanjutkan
+                dengan <strong>desiminasi pembuatan microsite</strong>.
+                Kegiatan ini menjadi bagian menarik sekaligus strategis
+                dalam rangka meningkatkan kompetensi digital para guru
+                Pendidikan Agama Islam Kecamatan Sukodono.
+            </p>
+
+            <p>
+                Desiminasi pembuatan microsite memberikan wawasan kepada
+                para guru mengenai pemanfaatan teknologi digital sebagai
+                sarana untuk menyajikan informasi, materi pembelajaran,
+                dokumentasi kegiatan, serta berbagai sumber belajar secara
+                lebih menarik dan mudah diakses.
+            </p>
+
+            <p>
+                Pemanfaatan microsite diharapkan dapat membantu guru dalam
+                membangun ruang digital yang kreatif dan informatif.
+                Melalui microsite, guru dapat mengembangkan berbagai
+                konten pendidikan, menyajikan materi PAI, membagikan
+                informasi kegiatan, dokumentasi, media pembelajaran,
+                maupun berbagai karya dan inovasi yang dihasilkan oleh
+                guru dan peserta didik.
+            </p>
+
+            <p>
+                Kegiatan tersebut semakin menunjukkan bahwa
+                <strong>KKG PAI Kecamatan Sukodono bersungguh-sungguh
+                dalam meningkatkan kompetensi guru di dunia pendidikan</strong>.
+                Perkembangan teknologi tidak dipandang sebagai tantangan
+                semata, tetapi sebagai peluang untuk menciptakan
+                pembelajaran yang lebih kreatif, komunikatif, menarik,
+                dan relevan dengan kebutuhan peserta didik di era digital.
+            </p>
+
+
+            <div class="quote">
+
+                <div class="arabic">
+                    بِسْمِ اللَّهِ نَبْدَأُ، وَبِالْعِلْمِ نَرْتَقِي
+                </div>
+
+                <p>
+                    “Bersama KKG PAI Sukodono, menguatkan kompetensi,
+                    mempererat ukhuwah, dan menghadirkan inovasi
+                    pendidikan yang penuh inspirasi.”
+                </p>
+
+            </div>
+
+
+            <h3 class="section-title">
+                Bergerak Bersama untuk Pendidikan
+            </h3>
+
+            <p>
+                Pengukuhan pengurus KKG PAI Kecamatan Sukodono periode
+                2026–2030 diharapkan menjadi titik awal untuk melahirkan
+                berbagai program kerja yang mampu menjawab kebutuhan
+                guru Pendidikan Agama Islam di era pendidikan yang terus
+                berkembang. Semangat kolaborasi, komunikasi, dan berbagi
+                praktik baik akan menjadi kekuatan utama dalam menjalankan
+                amanah organisasi.
+            </p>
+
+            <p>
+                KKG PAI bukan hanya menjadi tempat berkumpulnya para guru,
+                tetapi juga menjadi ruang untuk belajar bersama,
+                bertukar pengalaman, mengembangkan kreativitas,
+                meningkatkan kompetensi profesional, serta membangun
+                jaringan kolaborasi yang kuat antar-GPAI.
+            </p>
+
+            <p>
+                Dengan semangat baru dan kepengurusan periode
+                2026–2030, KKG PAI Kecamatan Sukodono diharapkan mampu
+                terus menghadirkan program-program positif dan inovatif.
+                Penguatan kompetensi digital melalui desiminasi
+                pembuatan microsite menjadi salah satu bukti bahwa
+                organisasi terus beradaptasi dengan perkembangan zaman
+                tanpa meninggalkan nilai-nilai keislaman dan semangat
+                kebersamaan.
+            </p>
+
+            <p>
+                Semoga amanah yang diberikan kepada pengurus KKG PAI
+                Kecamatan Sukodono periode 2026–2030 dapat dijalankan
+                dengan penuh tanggung jawab, keikhlasan, dan semangat
+                pengabdian. Semoga KKG PAI Kecamatan Sukodono semakin
+                solid, semakin aktif, dan semakin memberikan kontribusi
+                nyata bagi kemajuan Pendidikan Agama Islam serta
+                peningkatan kualitas pendidikan di Kecamatan Sukodono.
+            </p>
+
+            <p>
+                <strong>
+                    Dari guru yang terus belajar, lahir pembelajaran
+                    yang terus berkembang. Dari kebersamaan, lahir
+                    kekuatan. Dan dari semangat pengabdian, lahir
+                    generasi yang berkarakter, berilmu, dan berakhlak mulia.
+                </strong>
+            </p>
+
+        </article>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="stars">
+            ✦ ۞ ✦ ۞ ✦
+        </div>
+
+        <p><strong>KKG PAI Kecamatan Sukodono</strong></p>
+
+        <p>
+            Periode 2026–2030
+        </p>
+
+        <p>
+            Bersama • Berkolaborasi • Berinovasi • Menginspirasi
+        </p>
+
+    </footer>
+
+</body>
+</html>
